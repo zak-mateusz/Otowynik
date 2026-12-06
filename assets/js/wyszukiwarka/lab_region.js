@@ -10,6 +10,8 @@ async function loadLabCounts() {
   const { data, error } = await supabase
     .from("lab_all")
     .select("*");
+    console.log("ERROR:", error);
+    console.log("DATA:", data);
 
   if (error) {
     console.error(error);
