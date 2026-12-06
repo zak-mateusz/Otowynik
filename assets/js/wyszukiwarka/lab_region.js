@@ -43,9 +43,9 @@ async function loadLabCounts() {
   Object.entries(mapping).forEach(([woj, id]) => {
     const element = document.getElementById(id);
 
-    if (element) {
-      element.textContent = `${counts[woj] || 0} laboratoriów`;
-    }
+  if (element) {
+    element.textContent = `🏥 ${counts[woj] || 0} laboratoriów`;
+  }
   });
 }
 
