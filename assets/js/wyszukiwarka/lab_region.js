@@ -1,10 +1,4 @@
-const SUPABASE_URL = "https://davradlgcnxyghtigosg.supabase.co/";
-const SUPABASE_KEY = "sb_publishable_HWTBDUTpEuwjBULWZMKdFQ_9zPRNq4Z";
-
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+import { supabase } from './supabase.js';
 
 async function loadLabCounts() {
   const { data, error } = await supabase
@@ -12,6 +6,7 @@ async function loadLabCounts() {
     .select("*");
     console.log("ERROR:", error);
     console.log("DATA:", data);
+    console.log(data[0]);
 
   if (error) {
     console.error(error);
