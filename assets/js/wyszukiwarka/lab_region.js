@@ -6,8 +6,15 @@ async function loadLabCounts() {
     .select("wojewodztwo")
     .range(0, 12000);
 
-console.log(data.length);
-console.log(data[data.length - 1]);
+
+
+    console.log(data.length);
+
+    const regions = [...new Set(data.map(x => x.wojewodztwo))];
+    console.log(regions);
+
+
+    
   if (error) {
     console.error(error);
     return;
