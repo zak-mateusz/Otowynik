@@ -1,4 +1,10 @@
-import { supabase } from './supabase.js';
+const SUPABASE_URL = "https://davradlgcnxyghtigosg.supabase.co/";
+const SUPABASE_KEY = "sb_publishable_HWTBDUTpEuwjBULWZMKdFQ_9zPRNq4Z";
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 async function loadLabCounts() {
   const { data, error } = await supabase
