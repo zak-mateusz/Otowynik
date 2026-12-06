@@ -6,7 +6,7 @@ async function loadLabCounts() {
     .select("wojewodztwo")
     .range(0, 12000);
 
-
+console.log(data.length);
   if (error) {
     console.error(error);
     return;
