@@ -1,3 +1,5 @@
+import { supabase } from './supabase.js';
+
 async function loadLabCounts() {
   const { data, error } = await supabase
     .from("lab_all")
