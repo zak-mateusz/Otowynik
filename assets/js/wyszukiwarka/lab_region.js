@@ -7,6 +7,7 @@ async function loadLabCounts() {
     .range(0, 12000);
 
 console.log(data.length);
+console.log(data[data.length - 1]);
   if (error) {
     console.error(error);
     return;
