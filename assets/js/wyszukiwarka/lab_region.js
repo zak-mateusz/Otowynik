@@ -3,10 +3,8 @@ import { supabase } from './supabase.js';
 async function loadLabCounts() {
   const { data, error } = await supabase
     .from("lab_all")
-    .select("*");
-    console.log("ERROR:", error);
-    console.log("DATA:", data);
-    console.log(data[0]);
+    .select("wojewodztwo");
+
 
   if (error) {
     console.error(error);
