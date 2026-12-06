@@ -4,7 +4,7 @@ async function loadLabCounts() {
   const { data, error } = await supabase
     .from("lab_all")
     .select("wojewodztwo")
-    .range(0, 3000);;
+    .range(0, 12000);
 
 
   if (error) {
