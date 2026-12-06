@@ -9,7 +9,7 @@ const supabase = window.supabase.createClient(
 async function loadLabCounts() {
   const { data, error } = await supabase
     .from("lab_all")
-    .select("wojewodztwo");
+    .select("*");
 
   if (error) {
     console.error(error);
