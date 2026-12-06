@@ -17,7 +17,7 @@ async function loadLabCounts() {
 
     counts[woj] = (counts[woj] || 0) + 1;
   });
-
+  console.log(counts);
   const mapping = {
     "Dolnośląskie": "dolnoslaskie-count",
     "Kujawsko-pomorskie": "kujawsko-pomorskie-count",
