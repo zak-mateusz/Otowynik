@@ -111,7 +111,20 @@ function applyFilters() {
 
 async function init() {
 
-    laboratories = await getLaboratories();
+    const wojewodztwo =
+        document.body.dataset.wojewodztwo;
+
+    const { data, error } = await supabase
+        .from("lab_all")
+        .select("*")
+        .eq("wojewodztwo", wojewodztwo);
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    laboratories = data;
 
     console.log("Liczba rekordów:", laboratories.length);
 
@@ -134,7 +147,6 @@ async function init() {
         "change",
         applyFilters
     );
-
 }
 
 init();
