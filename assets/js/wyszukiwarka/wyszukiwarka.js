@@ -1,6 +1,7 @@
 console.log("Wyszukiwarka działa");
 
-import { getLaboratories } from "./supabase.js";
+import { supabase } from './supabase.js';
+
 
 let laboratories = [];
 
