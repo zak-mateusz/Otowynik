@@ -63,6 +63,13 @@ function populateCities(labs) {
 
 }
 
+function normalizeText(text) {
+    return (text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
 function applyFilters() {
 
     const searchInput =
@@ -72,24 +79,24 @@ function applyFilters() {
         document.getElementById("cityFilter");
 
     const searchTerm =
-        searchInput.value.toLowerCase();
+        normalizeText(searchInput.value);
 
     const selectedCity =
         cityFilter.value;
 
     const filteredLabs = laboratories.filter(lab => {
 
-        const name =
-            (lab["Nazwa Placowki"] || "").toLowerCase();
+       const name =
+            normalizeText(lab.lab);
 
         const city =
-            (lab.miasto || "").toLowerCase();
+            normalizeText(lab.miasto);
 
         const street =
-            (lab.ulica || "").toLowerCase();
+            normalizeText(lab.ulica);
 
         const postCode =
-            (lab.kod || "").toLowerCase();
+            normalizeText(lab.kod);
 
         const matchesSearch =
             name.includes(searchTerm) ||
