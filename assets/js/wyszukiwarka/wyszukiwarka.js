@@ -16,7 +16,7 @@ function renderLaboratories(labs) {
             html += `
                 <div class="laboratory-card">
 
-                    <h2>${lab.lab["Nazwa Placowki"]}</h2>
+                    <h2>${lab.lab}</h2>
 
                     <p>📍 <strong>Miasto:</strong> ${lab.miasto}</p>
 
