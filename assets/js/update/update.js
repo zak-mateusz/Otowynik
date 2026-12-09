@@ -93,7 +93,7 @@ document
 
         if (error) {
             console.error(error);
-            alert("Błąd zapisu");
+            alert(error.message);
             return;
         }
 
