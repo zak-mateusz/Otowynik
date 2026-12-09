@@ -1,4 +1,4 @@
-import { supabase } from './supabase.js';
+import { supabase } from '../wyszukiwarka/supabase.js';
 
 async function loadRegions() {
 
