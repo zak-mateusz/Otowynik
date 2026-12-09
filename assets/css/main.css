@@ -2584,3 +2584,48 @@ button,
     }
 
 }
+
+/* =========================
+   Formularz przyciski
+========================= */
+
+
+
+.submit-btn {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-btn:hover {
+    background: #256428;
+    transform: translateY(-2px);
+}
+
+#formMessage {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 8px;
+    display: none;
+    font-weight: 500;
+}
+
+#formMessage.success {
+    display: block;
+    background: #e8f7ee;
+    color: #1b7f3a;
+    border: 1px solid #b7e4c7;
+}
+
+#formMessage.error {
+    display: block;
+    background: #fff1f1;
+    color: #c62828;
+    border: 1px solid #f5b5b5;
+}

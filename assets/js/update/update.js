@@ -93,11 +93,27 @@ document
 
         if (error) {
             console.error(error);
-            alert(error.message);
-            return;
+            const message = document.getElementById("formMessage");
+
+            message.className = "error";
+
+            message.innerHTML = `
+            ❌ Nie udało się przesłać formularza.
+            <br>
+            ${error.message}
+            `;
+                        return;
         }
 
-        alert("Dziękujemy za przesłanie aktualizacji.");
+        const message = document.getElementById("formMessage");
+
+        message.className = "success";
+
+        message.innerHTML = `
+            ✅ Dziękujemy za przesłanie aktualizacji.
+            <br>
+            Zmiany zostały zapisane i oczekują na weryfikację przez zespół OtoWynik.
+            `;
 
         document.getElementById("updateForm").reset();
     });
