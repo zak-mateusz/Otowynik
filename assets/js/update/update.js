@@ -82,7 +82,7 @@ document
             .from("lab_updates")
             .insert([{
                 wojewodztwo: document.getElementById("wojewodztwo").value,
-                laboratorium: document.getElementById("lab").value,
+                labolatorium: document.getElementById("lab").value,
                 telefon: document.getElementById("telefon").value,
                 www: document.getElementById("www").value,
                 email: document.getElementById("email").value,
