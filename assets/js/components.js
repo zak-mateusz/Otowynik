@@ -38,6 +38,7 @@ function loadComponent(file, targetId) {
                 if (
                     targetId === 'navbar-main-placeholder'||
                     targetId === 'navbar-other-placeholder'||
+                    targetId === 'navbar-panel-placeholder'||
                     targetId === 'header-placeholder')
                     {
                     initializeMenu();
