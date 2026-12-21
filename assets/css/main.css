@@ -2548,7 +2548,7 @@ button,
 
     box-shadow:0 12px 25px rgba(0,0,0,0.12);
 
-    border-color:#1abc9c;
+    border-color:#b9C6B5;
 }
 
 .laboratory-card h2{
@@ -2557,7 +2557,7 @@ button,
     font-size:1.25rem;
     line-height:1.4;
 
-    color:#169c7c;
+    color:#b9C6B5;
 }
 
 .laboratory-card p{
@@ -2590,7 +2590,7 @@ button,
 
 /* Podświetlenie województwa */
 #poland-map svg path:hover {
-    fill: #2196f3;
+    fill: #b9C6B5;
 }
 .poland-map-container {
     position: relative;
