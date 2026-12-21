@@ -2572,6 +2572,31 @@ button,
     color:#222;
 }
 
+/* Mapa Polski */
+#poland-map svg {
+    width: 100%;
+    height: auto;
+    max-width: 650px;
+}
+
+/* Województwa */
+#poland-map svg path {
+    fill: #dcecf5;
+    stroke: #ffffff;
+    stroke-width: 1;
+    cursor: pointer;
+    transition: fill 0.2s ease;
+}
+
+/* Podświetlenie województwa */
+#poland-map svg path:hover {
+    fill: #2196f3;
+}
+
+
+
+
+
 
 /* =========================
    RESPONSYWNOŚĆ
