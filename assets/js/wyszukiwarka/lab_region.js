@@ -124,6 +124,20 @@ async function loadPolandMap() {
 
         if (!region) return;
 
+          region.addEventListener("click", () => {
+
+            const slug = name
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/ł/g, "l")
+                .replace(/\s+/g, "-");
+
+            window.location.href =
+                `./wyszukiwarka-laboratoriow/laboratoria-${slug}/`;
+
+        });
+
         region.addEventListener("mouseenter", () => {
 
             const count = window.labCounts?.[name] ?? 0;
