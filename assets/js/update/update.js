@@ -78,6 +78,35 @@ document
 
         e.preventDefault();
 
+        // Pobranie załącznika
+                const fileInput = document.getElementById("labFile");
+                const file = fileInput.files[0];
+
+                // Maksymalny rozmiar pliku: 10 MB
+                const maxSize = 10 * 1024 * 1024;
+
+                // Dozwolone rozszerzenia
+                const allowedExtensions = ["pdf", "xls", "xlsx"];
+
+                if (file) {
+
+                    const extension = file.name
+                        .split(".")
+                        .pop()
+                        .toLowerCase();
+
+                    if (!allowedExtensions.includes(extension)) {
+                        alert("Dozwolone są tylko pliki PDF i Excel.");
+                        return;
+                    }
+
+                    if (file.size > maxSize) {
+                        alert("Maksymalny rozmiar pliku to 10 MB.");
+                        return;
+                    }
+
+                }
+
         const { error } = await supabase
             .from("lab_updates")
             .insert([{
