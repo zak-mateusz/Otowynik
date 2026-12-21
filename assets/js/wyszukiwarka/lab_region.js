@@ -134,7 +134,7 @@ async function loadPolandMap() {
                 .replace(/\s+/g, "-");
 
             window.location.href =
-                `./wyszukiwarka-laboratoriow/laboratoria-${slug}/`;
+                `./laboratoria-${slug}/`;
 
         });
 
