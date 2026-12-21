@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+<!--
+    Editorial by HTML5 UP
+    html5up.net | @ajlkn
+    Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Laboratoria medyczne Mazowieckie | Znajdź laboratorium - OtoWynik</title>
+    <meta name="description" content="Znajdź laboratorium medyczne w województwie mazowieckim. Przeglądaj dostępne placówki i wyszukaj laboratorium w swojej okolicy." />
+    <link rel="canonical" href="https://otowynik.pl/laboratoria-mazowieckie/" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+</head>
+<body class="is-preload" data-wojewodztwo="Mazowieckie">
+    <div id="wrapper">
+        <div id="main">
+            <div class="inner">
+                <div id="header-placeholder"></div>
+                <section>
+                    <header class="main" style="text-align:center;">
+                        <h1>Laboratoria medyczne w województwie mazowieckim</h1>
+                    </header>
+                </section>
+                <main class="container">
+                    <section class="filters">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Szukaj po nazwie, mieście, emailu..." />
+                        <select id="cityFilter" class="city-select">
+                            <option value="">Wszystkie miasta</option>
+                        </select>
+                        <div class="results-counter">
+                            Znaleziono: <span id="resultsCount">0</span> laboratoriów
+                        </div>
+                    </section>
+                    <section id="laboratories-container"></section>
+                </main>
+            </div>
+        </div>
+        <div id="navbar-other-placeholder"></div>
+    </div>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/browser.min.js"></script>
+    <script src="../assets/js/breakpoints.min.js"></script>
+    <script src="../assets/js/util.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/components.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script type="module" src="../assets/js/wyszukiwarka/wyszukiwarka.js"></script>
+    <script>
+        loadComponent('/components/header.html', 'header-placeholder');
+        loadComponent('/components/navbar-other.html', 'navbar-other-placeholder');
+    </script>
+</body>
+</html>
