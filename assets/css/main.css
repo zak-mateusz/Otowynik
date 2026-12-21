@@ -2557,7 +2557,7 @@ button,
     font-size:1.25rem;
     line-height:1.4;
 
-    color:#b9C6B5;
+    color:#204714;
 }
 
 .laboratory-card p{
@@ -2611,6 +2611,7 @@ button,
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 
     font-size: 14px;
+    font-weight: bold;
     line-height: 1.6;
     z-index: 10;
 }
