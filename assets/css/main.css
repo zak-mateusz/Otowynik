@@ -2592,7 +2592,28 @@ button,
 #poland-map svg path:hover {
     fill: #2196f3;
 }
+.poland-map-container {
+    position: relative;
+    width: 100%;
+}
 
+#map-tooltip {
+    position: absolute;
+    display: none;
+    pointer-events: none;
+
+    background: #ffffff;
+    color: #183153;
+
+    padding: 10px 15px;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+    font-size: 14px;
+    line-height: 1.6;
+    z-index: 10;
+}
 
 
 

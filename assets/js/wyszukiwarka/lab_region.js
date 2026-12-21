@@ -13,6 +13,9 @@ async function loadLabCounts() {
 
   const counts = {};
 
+  window.labCounts = counts;
+
+
   data.forEach(row => {
     const woj = row.wojewodztwo?.trim();
 
@@ -77,6 +80,7 @@ async function loadLabCounts() {
 // Koniec funkcji loadLabCounts()
 
 async function loadPolandMap() {
+
     const response = await fetch("./poland.svg");
 
     if (!response.ok) {
@@ -86,7 +90,66 @@ async function loadPolandMap() {
 
     const svg = await response.text();
 
-    document.getElementById("poland-map").innerHTML = svg;
+    const mapContainer = document.getElementById("poland-map");
+    const tooltip = document.getElementById("map-tooltip");
+
+    if (!mapContainer || !tooltip) return;
+
+    mapContainer.innerHTML = svg;
+
+    const regions = {
+        "PL-02": "Dolnośląskie",
+        "PL-04": "Kujawsko-pomorskie",
+        "PL-06": "Lubelskie",
+        "PL-08": "Lubuskie",
+        "PL-10": "Łódzkie",
+        "PL-12": "Małopolskie",
+        "PL-14": "Mazowieckie",
+        "PL-16": "Opolskie",
+        "PL-18": "Podkarpackie",
+        "PL-20": "Podlaskie",
+        "PL-22": "Pomorskie",
+        "PL-24": "Śląskie",
+        "PL-26": "Świętokrzyskie",
+        "PL-28": "Warmińsko-mazurskie",
+        "PL-30": "Wielkopolskie",
+        "PL-32": "Zachodniopomorskie"
+    };
+
+    Object.entries(regions).forEach(([id, name]) => {
+
+        const region = mapContainer.querySelector(
+            `[id="${id}"]`
+        );
+
+        if (!region) return;
+
+        region.addEventListener("mouseenter", () => {
+
+            const count = window.labCounts?.[name] ?? 0;
+
+            tooltip.textContent = `${name}: ${count} laboratoriów`;
+            tooltip.style.display = "block";
+
+        });
+
+        region.addEventListener("mousemove", (event) => {
+
+            const rect = mapContainer.parentElement.getBoundingClientRect();
+
+            tooltip.style.left = `${event.clientX - rect.left + 15}px`;
+            tooltip.style.top = `${event.clientY - rect.top + 15}px`;
+
+        });
+
+        region.addEventListener("mouseleave", () => {
+
+            tooltip.style.display = "none";
+
+        });
+
+    });
+
 }
 
 
