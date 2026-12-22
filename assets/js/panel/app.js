@@ -345,13 +345,13 @@ const renderAll = () =>
         console.error(e);
     }
     if (!p) {
-        location.href = 'login.html';
+        location.href = '../logowanie';
         return;
     }
     $('#who').textContent = p.laboratories ? p.laboratories.name : 'Administrator sieci';
     $('#logout').onclick = async () => {
         await sb.auth.signOut();
-        location.href = 'login.html';
+        location.href = '../logowanie';
     };
     renderAll();
 })();
