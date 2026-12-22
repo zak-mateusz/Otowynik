@@ -78,74 +78,152 @@ document
 
         e.preventDefault();
 
-        // Pobranie załącznika
-                const fileInput = document.getElementById("labFile");
-                const file = fileInput.files[0];
+        const form = document.getElementById("updateForm");
+        const message = document.getElementById("formMessage");
+        const button = form.querySelector('button[type="submit"]');
 
-                // Maksymalny rozmiar pliku: 10 MB
-                const maxSize = 10 * 1024 * 1024;
+        const file = document.getElementById("labFile").files[0];
 
-                // Dozwolone rozszerzenia
-                const allowedExtensions = ["pdf", "xls", "xlsx"];
+        // Walidacja załącznika
+        if (file) {
 
-                if (file) {
+            const maxSize = 10 * 1024 * 1024;
+            const allowedExtensions = ["pdf", "xls", "xlsx"];
 
-                    const extension = file.name
-                        .split(".")
-                        .pop()
-                        .toLowerCase();
+            const extension = file.name
+                .split(".")
+                .pop()
+                .toLowerCase();
 
-                    if (!allowedExtensions.includes(extension)) {
-                        alert("Dozwolone są tylko pliki PDF i Excel.");
-                        return;
+            if (!allowedExtensions.includes(extension)) {
+                alert("Dozwolone są tylko pliki PDF i Excel.");
+                return;
+            }
+
+            if (file.size > maxSize) {
+                alert("Maksymalny rozmiar pliku to 10 MB.");
+                return;
+            }
+        }
+
+        // Pobranie tokenu Cloudflare Turnstile
+        const turnstileToken = document.querySelector(
+            '[name="cf-turnstile-response"]'
+        )?.value;
+
+        if (!turnstileToken) {
+            alert("Potwierdź weryfikację bezpieczeństwa.");
+            return;
+        }
+
+        // Przygotowanie danych
+        const formData = new FormData();
+
+        formData.append(
+            "wojewodztwo",
+            document.getElementById("wojewodztwo").value
+        );
+
+        formData.append(
+            "labolatorium",
+            document.getElementById("lab").value
+        );
+
+        formData.append(
+            "telefon",
+            document.getElementById("telefon").value
+        );
+
+        formData.append(
+            "www",
+            document.getElementById("www").value
+        );
+
+        formData.append(
+            "email",
+            document.getElementById("email").value
+        );
+
+        formData.append(
+            "hours",
+            document.getElementById("hours").value
+        );
+
+        formData.append(
+            "uwagi",
+            document.getElementById("uwagi").value
+        );
+
+        formData.append("turnstileToken", turnstileToken);
+
+        if (file) {
+            formData.append("file", file);
+        }
+
+        // Blokada wielokrotnego wysyłania
+        button.disabled = true;
+        button.textContent = "⏳ Przesyłanie zgłoszenia...";
+
+        message.textContent = "";
+
+        try {
+
+            // Wysłanie formularza do Edge Function
+            const { data, error } = await supabase.functions.invoke(
+                "upload-lab-attachment",
+                {
+                    body: formData
+                }
+            );
+
+            if (error || !data?.success) {
+
+                let errorMessage = data?.error || error?.message;
+
+                if (error?.context) {
+                    try {
+                        const details = await error.context.json();
+                        errorMessage = details.error || errorMessage;
+                    } catch {
+                        // Zachowujemy pierwotny komunikat
                     }
-
-                    if (file.size > maxSize) {
-                        alert("Maksymalny rozmiar pliku to 10 MB.");
-                        return;
-                    }
-
                 }
 
-        const { error } = await supabase
-            .from("lab_updates")
-            .insert([{
-                wojewodztwo: document.getElementById("wojewodztwo").value,
-                labolatorium: document.getElementById("lab").value,
-                telefon: document.getElementById("telefon").value,
-                www: document.getElementById("www").value,
-                email: document.getElementById("email").value,
-                hours: document.getElementById("hours").value,
-                uwagi: document.getElementById("uwagi").value,
-                status: "pending"
-            }]);
+                throw new Error(
+                    errorMessage || "Nie udało się przesłać zgłoszenia."
+                );
+            }
 
-        if (error) {
-            console.error(error);
-            const message = document.getElementById("formMessage");
+            // Sukces
+            message.className = "success";
+
+            message.textContent =
+                "✅ Dziękujemy za przesłanie aktualizacji. " +
+                "Zgłoszenie zostało zapisane i oczekuje na weryfikację.";
+
+            form.reset();
+
+        } catch (error) {
+
+            console.error("Błąd formularza:", error);
 
             message.className = "error";
 
-            message.innerHTML = `
-            ❌ Nie udało się przesłać formularza.
-            <br>
-            ${error.message}
-            `;
-                        return;
+            message.textContent =
+                "❌ " + (error.message || "Wystąpił błąd.");
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "✅ Prześlij aktualizację danych";
+
+            // Odświeżenie zabezpieczenia
+            if (window.turnstile) {
+                window.turnstile.reset();
+            }
         }
-
-        const message = document.getElementById("formMessage");
-
-        message.className = "success";
-
-        message.innerHTML = `
-            ✅ Dziękujemy za przesłanie aktualizacji.
-            <br>
-            Zmiany zostały zapisane i oczekują na weryfikację przez zespół OtoWynik.
-            `;
-
-        document.getElementById("updateForm").reset();
     });
+
     
 loadRegions();
 
