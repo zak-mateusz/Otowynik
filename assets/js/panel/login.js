@@ -55,7 +55,8 @@ async function loginUser(event) {
             password: password
 
         });
-
+            console.log("Błąd logowania:", error);
+            console.log("Użytkownik:", data?.user?.id);
 
     if (error) {
 
