@@ -23,11 +23,7 @@ async function checkSession() {
         return;
     }
 
-    if (data.session) {
-
-        window.location.replace("partner-panel.html");
-
-    }
+    
 
 }
 
@@ -74,7 +70,7 @@ async function loginUser(event) {
 
     console.log("Logowanie zakończone pomyślnie");
 
-    window.location.replace("partner-panel.html");
+    window.location.replace("/partner/panel/");
 
 }
 
