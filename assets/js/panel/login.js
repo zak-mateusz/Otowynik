@@ -31,6 +31,9 @@ async function checkSession() {
 // Logowanie użytkownika
 async function loginUser(event) {
 
+    console.log("Kliknięto przycisk logowania");
+
+
     event.preventDefault();
 
     message.textContent = "";
@@ -70,7 +73,7 @@ async function loginUser(event) {
 
     console.log("Logowanie zakończone pomyślnie");
 
-    window.location.replace("/partner/panel/");
+    window.location.replace("../panel/");
 
 }
 
