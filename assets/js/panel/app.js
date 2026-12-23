@@ -1,3 +1,5 @@
+import { api } from './api.js';
+
 /* ============ USTAWIENIA ============ */
 const SLOT = 15; // minuty na slot
 const H0 = 6,
@@ -351,7 +353,7 @@ const renderAll = () =>
     $('#who').textContent = p.lab_all
     ? p.lab_all.nazwa
     : 'Administrator sieci';
-    
+
     $('#logout').onclick = async () => {
         await sb.auth.signOut();
         location.href = '../logowanie';
