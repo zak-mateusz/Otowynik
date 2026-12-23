@@ -45,13 +45,21 @@ const api = {
             data: { session },
         } = await sb.auth.getSession();
         if (!session) return null;
-        return must(
-            await sb
+                return must(
+                    await sb
                 .from('profiles')
-                .select('role, laboratories(name)')
+                .select(`
+                    role,
+                    laboratory_id,
+                    lab_all (
+                        id,
+                        nazwa,
+                        miasto
+                    )
+                `)
                 .eq('user_id', session.user.id)
                 .single(),
-        );
+                );
     },
     getTests: async () => {
         db.tests = must(

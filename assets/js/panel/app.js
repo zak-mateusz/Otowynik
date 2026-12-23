@@ -348,7 +348,10 @@ const renderAll = () =>
         location.href = '../logowanie';
         return;
     }
-    $('#who').textContent = p.laboratories ? p.laboratories.name : 'Administrator sieci';
+    $('#who').textContent = p.lab_all
+    ? p.lab_all.nazwa
+    : 'Administrator sieci';
+    
     $('#logout').onclick = async () => {
         await sb.auth.signOut();
         location.href = '../logowanie';
