@@ -1,5 +1,5 @@
 /* Warstwa danych na Supabase. Zwraca dane w tym samym kształcie co wersja demo. */
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+import { supabase as sb } from '../wyszukiwarka/supabase.js';
 const db = { tests: [], shifts: [], bookings: [] }; // podręczna kopia dla reguł slotów
 const must = (r) => {
     if (r.error) throw new Error(r.error.message);
