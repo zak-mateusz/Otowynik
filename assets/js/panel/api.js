@@ -120,3 +120,4 @@ const api = {
     setBookingStatus: async (id, status) =>
         must(await sb.from('bookings').update({ status }).eq('id', id)),
 };
+export { api, sb, db };

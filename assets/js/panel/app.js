@@ -1,4 +1,4 @@
-import { api } from './api.js';
+import { api, sb, db } from './api.js';
 
 /* ============ USTAWIENIA ============ */
 const SLOT = 15; // minuty na slot
