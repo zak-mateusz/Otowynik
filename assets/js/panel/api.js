@@ -1,5 +1,17 @@
 /* Warstwa danych na Supabase. Zwraca dane w tym samym kształcie co wersja demo. */
 import { supabase as sb } from '../wyszukiwarka/supabase.js';
+
+const pad = (n) => String(n).padStart(2, '0');
+
+const iso = (d) =>
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+const addDays = (d, n) => {
+    const x = new Date(d);
+    x.setDate(x.getDate() + n);
+    return x;
+};
+
 const db = { tests: [], shifts: [], bookings: [] }; // podręczna kopia dla reguł slotów
 const must = (r) => {
     if (r.error) throw new Error(r.error.message);
