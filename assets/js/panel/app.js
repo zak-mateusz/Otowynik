@@ -359,4 +359,34 @@ const renderAll = () =>
         location.href = '../logowanie';
     };
     renderAll();
-})();
+})
+// Przełączanie zakładek panelu
+document.querySelectorAll('[data-view]').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const view = link.dataset.view;
+        const target = document.getElementById(view);
+
+        if (!target) return;
+
+        // Ukryj wszystkie zakładki
+        document.querySelectorAll('.p-view').forEach(section => {
+            section.classList.remove('p-on');
+        });
+
+        // Pokaż wybraną zakładkę
+        target.classList.add('p-on');
+
+        // Podświetl aktywny przycisk
+        document.querySelectorAll('[data-view]').forEach(item => {
+            item.classList.remove('on');
+        });
+
+        link.classList.add('on');
+    });
+});
+
+
+
+();
