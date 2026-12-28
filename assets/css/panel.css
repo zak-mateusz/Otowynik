@@ -165,7 +165,7 @@
 }
 
 .p-inner {
-    min-width: 860px;
+    min-width: 560px;
 }
 
 .p-grid {
@@ -188,7 +188,7 @@
 }
 
 .p-dn {
-    font-size: 10px;
+    font-size: 20px;
     width: 34px;
     height: 34px;
     line-height: 34px;
