@@ -128,12 +128,6 @@ async function renderCal() {
         col.appendChild(l);
     }
 
-        console.log("KALENDARZ - DANE:", {
-    shifts,
-    books,
-    tests
-});
-
 
 }
 window.renderCal = renderCal;
