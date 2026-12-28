@@ -137,6 +137,7 @@ async function renderCal() {
 
 
 }
+window.renderCal = renderCal;
 
 $('#cal').addEventListener('click', (e) => {
     const bk = e.target.closest('.p-bk');
