@@ -365,10 +365,7 @@ const renderAll = () =>
     ? p.lab_all.nazwa
     : 'Administrator sieci';
 
-    $('#logout').onclick = async () => {
-        await sb.auth.signOut();
-        location.href = '../logowanie';
-    };
+
     renderAll();
 })
 // Przełączanie zakładek panelu
@@ -398,5 +395,21 @@ document.querySelectorAll('[data-view]').forEach(link => {
     });
 });
 
+// Wylogowanie - obsługa dynamicznego navbara
+document.addEventListener('click', async (e) => {
+    const button = e.target.closest('#logout');
 
+    if (!button) return;
+
+    e.preventDefault();
+
+    const { error } = await sb.auth.signOut();
+
+    if (error) {
+        console.error('Błąd wylogowania:', error);
+        return;
+    }
+
+    window.location.href = '../logowanie/';
+});
 
