@@ -385,4 +385,4 @@ document.querySelectorAll('[data-view]').forEach(link => {
 
         link.classList.add('on');
     });
-})();
+});
