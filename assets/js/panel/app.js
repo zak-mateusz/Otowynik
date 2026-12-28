@@ -66,7 +66,6 @@ const canBook = (ds, start, len) => {
 let week = startOfWeek(new Date());
 
 async function renderCal() {
-     console.log("START renderCal");
     const [shifts, books, tests] = await Promise.all([
         api.getShifts(),
         api.getBookings(),
