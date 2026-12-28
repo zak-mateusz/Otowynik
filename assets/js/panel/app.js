@@ -147,6 +147,13 @@ $('#today').onclick = () => {
     week = startOfWeek(new Date());
     renderCal();
 };
+/* ============ Test ============ */
+
+console.log("KALENDARZ - DANE:", {
+    shifts,
+    books,
+    tests
+});
 
 /* ============ OKNA: REZERWACJA ============ */
 const dlg = $('#dlg');
