@@ -368,31 +368,29 @@ const renderAll = () =>
 
     renderAll();
 })
-// Przełączanie zakładek panelu
-document.querySelectorAll('[data-view]').forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
+// Przełączanie zakładek dynamicznego navbara
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-view]');
 
-        const view = link.dataset.view;
-        const target = document.getElementById(view);
+    if (!link) return;
 
-        if (!target) return;
+    e.preventDefault();
 
-        // Ukryj wszystkie zakładki
-        document.querySelectorAll('.p-view').forEach(section => {
-            section.classList.remove('p-on');
-        });
+    const target = document.getElementById(link.dataset.view);
 
-        // Pokaż wybraną zakładkę
-        target.classList.add('p-on');
+    if (!target) return;
 
-        // Podświetl aktywny przycisk
-        document.querySelectorAll('[data-view]').forEach(item => {
-            item.classList.remove('on');
-        });
-
-        link.classList.add('on');
+    document.querySelectorAll('.p-view').forEach(section => {
+        section.classList.remove('p-on');
     });
+
+    target.classList.add('p-on');
+
+    document.querySelectorAll('[data-view]').forEach(item => {
+        item.classList.remove('on');
+    });
+
+    link.classList.add('on');
 });
 
 // Wylogowanie - obsługa dynamicznego navbara
