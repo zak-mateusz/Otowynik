@@ -1,6 +1,7 @@
 /* Warstwa danych na Supabase. Zwraca dane w tym samym kształcie co wersja demo. */
 import { supabase as sb } from '../wyszukiwarka/supabase.js';
 
+
 sb.auth.onAuthStateChange((event) => {
     console.log("SUPABASE AUTH:", event);
 });
@@ -101,7 +102,8 @@ const api = {
                 days: s.days,
                 from_time: s.from,
                 to_time: s.to,
-                color: COLORS[db.shifts.length % COLORS.length],
+                color: s.color,
+
             }),
         ),
     deleteShift: async (id) => must(await sb.from('shifts').delete().eq('id', id)),

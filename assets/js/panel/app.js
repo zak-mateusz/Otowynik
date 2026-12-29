@@ -249,6 +249,7 @@ $('#shiftForm').onsubmit = async (e) => {
             days,
             from: f.from.value,
             to: f.to.value,
+            color: COLORS[db.shifts.length % COLORS.length],
         });
         msg.textContent = '';
         f.n.value = '';
