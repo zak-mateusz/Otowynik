@@ -1,6 +1,10 @@
 /* Warstwa danych na Supabase. Zwraca dane w tym samym kształcie co wersja demo. */
 import { supabase as sb } from '../wyszukiwarka/supabase.js';
 
+sb.auth.onAuthStateChange((event) => {
+    console.log("SUPABASE AUTH:", event);
+});
+
 const pad = (n) => String(n).padStart(2, '0');
 
 const iso = (d) =>
