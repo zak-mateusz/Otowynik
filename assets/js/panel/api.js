@@ -18,6 +18,7 @@ const addDays = (d, n) => {
 };
 
 const db = { tests: [], shifts: [], bookings: [] }; // podręczna kopia dla reguł slotów
+let currentLabId = null;
 const must = (r) => {
     if (r.error) throw new Error(r.error.message);
     return r.data;
@@ -62,22 +63,18 @@ const api = {
             data: { session },
         } = await sb.auth.getSession();
         if (!session) return null;
-                return must(
+                const profile = must(
                     await sb
-                .from('profiles')
-                .select(`
-                    role,
-                    laboratory_id,
-                    lab_all (
-                        id,
-                        nazwa,
-                        miasto
-                    )
-                `)
-                .eq('user_id', session.user.id)
-                .single(),
+                        .from('profiles')
+                        .select('role, laboratory_id, lab_all(id, nazwa, miasto)')
+                        .eq('user_id', session.user.id)
+                        .single()
                 );
-    },
+
+                currentLabId = profile.laboratory_id;
+
+                return profile;
+                    },
     getTests: async () => {
         db.tests = must(
             await sb
@@ -98,6 +95,7 @@ const api = {
     addShift: async (s) =>
         must(
             await sb.from('shifts').insert({
+                laboratory_id: currentLabId,
                 name: s.name,
                 days: s.days,
                 from_time: s.from,
